@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaveTronik | Réemploi Informatique & Souveraineté Technologique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .bg-eco-green { background-color: #2d7d5b; }
+        .text-eco-green { color: #2d7d5b; }
+        .bg-dark-tech { background-color: #1a202c; }
+        .text-dark-tech { color: #1a202c; }
+        .border-eco-green { border-color: #2d7d5b; }
+        .hover\(bg\-eco\-green\/90\:hover\:bg-opacity-90 {
+            --tw-bg-opacity: 1;
+        }
+        .hover\(bg\-eco\-green\/90\:hover\:bg-opacity-90:hover {
+            --tw-bg-opacity: 0.9;
+        }
+    </style>
+</head>
+<body class="text-dark-tech">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-eco-green" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                </svg>
+                <span class="text-xl font-bold text-dark-tech">SAVETRONIK</span>
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#accueil" class="hover:text-eco-green transition">Accueil</a>
+                <a href="#mission" class="hover:text-eco-green transition">Notre Mission</a>
+                <a href="#stock" class="hover:text-eco-green transition">Notre Stock</a>
+                <a href="#don" class="hover:text-eco-green transition">Faire un don matériel</a>
+                <a href="#contact" class="hover:text-eco-green transition">Contact</a>
+            </div>
+            <button class="md:hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="bg-eco-green text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+                Réemploi, Souveraineté Technologique & Écologie :<br>
+                <span class="text-3xl md:text-5xl font-bold block mt-2">Donnons une seconde vie à votre matériel informatique.</span>
+            </h1>
+            <p class="text-xl md:text-2xl max-w-4xl mx-auto mb-10">
+                À Provin, nous collectons, reconditionnons et redistribuons du matériel informatique et réseau à prix solidaire.
+                Ensemble, luttons contre le gaspillage et l’emprise du Big Tech.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#don" class="bg-white text-eco-green font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition shadow-lg">
+                    Faire un don de matériel (mécénat possible pour les entreprises)
+                </a>
+                <a href="#stock" class="border-2 border-white text-white font-bold py-3 px-8 rounded-lg hover:bg-white hover:text-eco-green transition">
+                    Voir notre stock solidaire
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pourquoi SaveTronik ? -->
+    <section id="mission" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark-tech">Pourquoi SaveTronik ?</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Carte 1 -->
+                <div class="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition">
+                    <div class="text-eco-green mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-dark-tech">Stop au gaspillage</h3>
+                    <p class="text-gray-600">
+                        Chaque année, des tonnes de matériel informatique finissent en déchet. Nous récupérons ce dont vous ne vous servez plus pour lui offrir une seconde vie, évitant ainsi le gaspillage et réduisant l’empreinte écologique.
+                    </p>
+                </div>
+                <!-- Carte 2 -->
+                <div class="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition">
+                    <div class="text-eco-green mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-dark-tech">Souveraineté des données</h3>
+                    <p class="text-gray-600">
+                        Nous équipons les associations et micro-entrepreneurs locaux pour qu’ils puissent auto-héberger leurs services. Plus de dépendance à AWS ou aux géants du cloud : reprenez le contrôle de vos données.
+                    </p>
+                </div>
+                <!-- Carte 3 -->
+                <div class="bg-gray-50 p-8 rounded-xl shadow-md hover:shadow-xl transition">
+                    <div class="text-eco-green mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.125-1.273-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.653.125-1.273.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-dark-tech">100% Associatif & Transparent</h3>
+                    <p class="text-gray-600">
+                        L’intégralité des recettes issues des ventes à prix coûtant sert uniquement à financer nos outils et à faire vivre l’association. Aucune rémunération, aucun profit externe : tout est réinvesti.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Boutique Solidaire -->
+    <section id="stock" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark-tech">Notre Stock Solidaire</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Carte Produit 1 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <div class="h-48 bg-eco-green flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-dark-tech">Serveur Dell PowerEdge R720</h3>
+                            <span class="bg-eco-green text-white text-xs font-semibold px-2 py-1 rounded-full">Reconditionné</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <strong>Caractéristiques :</strong> 2x Intel Xeon E5-2620, 32 Go RAM, 4x 1 To HDD, RAID.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-eco-green">120 €</p>
+                            <a href="#contact" class="bg-eco-green text-white font-bold py-2 px-4 rounded-lg hover:bg-eco-green/90 transition">
+                                Nous contacter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carte Produit 2 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <div class="h-48 bg-eco-green flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-dark-tech">PC Portable Lenovo ThinkPad T480</h3>
+                            <span class="bg-eco-green text-white text-xs font-semibold px-2 py-1 rounded-full">Reconditionné</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <strong>Caractéristiques :</strong> Intel Core i5, 16 Go RAM, 512 Go SSD, 14".
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-eco-green">180 €</p>
+                            <a href="#contact" class="bg-eco-green text-white font-bold py-2 px-4 rounded-lg hover:bg-eco-green/90 transition">
+                                Nous contacter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carte Produit 3 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <div class="h-48 bg-eco-green flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-dark-tech">Switch Cisco Catalyst 2960</h3>
+                            <span class="bg-eco-green text-white text-xs font-semibold px-2 py-1 rounded-full">Reconditionné</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            <strong>Caractéristiques :</strong> 24 ports Gigabit, Layer 2, PoE.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <p class="text-2xl font-bold text-eco-green">75 €</p>
+                            <a href="#contact" class="bg-eco-green text-white font-bold py-2 px-4 rounded-lg hover:bg-eco-green/90 transition">
+                                Nous contacter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark-tech">Nos Services</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-gray-50 p-8 rounded-xl shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 text-dark-tech">Collecte et débarras gratuit</h3>
+                    <p class="text-gray-600">
+                        Vous êtes une entreprise et souhaitez vous débarrasser de matériel informatique ou réseau ? Nous organisons la collecte gratuitement, avec un certificat de destruction sécurisée si nécessaire.
+                    </p>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 text-dark-tech">Effacement sécurisé & reconditionnement</h3>
+                    <p class="text-gray-600">
+                        Tous les équipements sont nettoyés, testés et reconditionnés selon des protocoles stricts. Les données sont effacées de manière irréversible pour garantir la confidentialité.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark-tech">Contactez-nous</h2>
+            <form class="bg-white p-8 rounded-xl shadow-md">
+                <div class="mb-6">
+                    <label for="type" class="block text-sm font-medium text-gray-700 mb-2">Type de demande</label>
+                    <select id="type" name="type" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-eco-green focus:border-eco-green">
+                        <option value="don">Je souhaite faire un don de matériel</option>
+                        <option value="achat">Je souhaite acheter un équipement</option>
+                    </select>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="nom" class="block text-sm font-medium text-gray-700 mb-2">Nom</label>
+                        <input type="text" id="nom" name="nom" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-eco-green focus:border-eco-green" required>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-eco-green focus:border-eco-green" required>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                    <textarea id="message" name="message" rows="5" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-eco-green focus:border-eco-green" required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-eco-green text-white font-bold py-3 px-6 rounded-lg hover:bg-eco-green/90 transition">
+                    Envoyer
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-tech text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-6">
+                <a href="#" class="flex items-center justify-center space-x-2 mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-eco-green" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    <span class="text-xl font-bold">SAVETRONIK</span>
+                </a>
+                <p class="text-gray-400">Provin, France</p>
+            </div>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="#accueil" class="hover:text-eco-green transition">Accueil</a>
+                <a href="#mission" class="hover:text-eco-green transition">Notre Mission</a>
+                <a href="#stock" class="hover:text-eco-green transition">Notre Stock</a>
+                <a href="#don" class="hover:text-eco-green transition">Faire un don</a>
+                <a href="#contact" class="hover:text-eco-green transition">Contact</a>
+            </div>
+            <p class="text-gray-400 text-sm">
+                Association à but non lucratif - 100% des fonds réinvestis dans nos actions.
+            </p>
+            <p class="text-gray-500 text-xs mt-2">
+                Mentions légales | Politique de confidentialité
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

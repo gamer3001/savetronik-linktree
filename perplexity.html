@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SaveTronik : association de reconditionnement informatique et électronique à Provin. Réemploi, souveraineté numérique, solidarité locale." />
+  <title>SaveTronik — Reconditionnement informatique solidaire</title>
+  <style>
+    :root{
+      --bg: #f7f9f8;
+      --surface: #ffffff;
+      --surface-2: #eef4f1;
+      --text: #10211d;
+      --muted: #5f6f68;
+      --primary: #1f8a70;
+      --primary-dark: #15614e;
+      --accent: #0f2742;
+      --border: rgba(16,33,29,.12);
+      --shadow: 0 18px 50px rgba(16,33,29,.08);
+      --radius: 20px;
+      --radius-sm: 14px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body{
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(31,138,112,.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(15,39,66,.08), transparent 24%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    img{
+      max-width: 100%;
+      display: block;
+    }
+
+    a{
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container{
+      width: min(100% - 2rem, var(--max));
+      margin: 0 auto;
+    }
+
+    .skip-link{
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: white;
+      padding: .75rem 1rem;
+      border-radius: 999px;
+      z-index: 1000;
+    }
+    .skip-link:focus{ left: 1rem; top: 1rem; }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(247,249,248,.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .logo{
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .logo-mark{
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    nav ul{
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      padding: 0;
+      margin: 0;
+      flex-wrap: wrap;
+    }
+
+    nav a{
+      color: var(--muted);
+      font-weight: 600;
+      padding: .35rem .15rem;
+    }
+    nav a:hover{ color: var(--primary-dark); }
+
+    .hero{
+      padding: 5.5rem 0 3.5rem;
+    }
+
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 1.25fr .95fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .55rem .9rem;
+      background: rgba(31,138,112,.10);
+      color: var(--primary-dark);
+      border: 1px solid rgba(31,138,112,.18);
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    h1{
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 1.02;
+      margin: 0 0 1rem;
+      letter-spacing: -.04em;
+    }
+
+    .lead{
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 62ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-row{
+      display: flex;
+      flex-wrap: wrap;
+      gap: .9rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      padding: .95rem 1.2rem;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: var(--shadow);
+    }
+    .btn-secondary{
+      background: white;
+      border-color: var(--border);
+      color: var(--accent);
+    }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(15,39,66,.98), #0b1624);
+      color: white;
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .hero-card h2{
+      margin: .2rem 0 .75rem;
+      font-size: 1.25rem;
+    }
+
+    .hero-stats{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .stat{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+      padding: 1rem;
+    }
+    .stat strong{
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: .25rem;
+    }
+    .stat span{ color: rgba(255,255,255,.78); font-size: .95rem; }
+
+    section{
+      padding: 4rem 0;
+    }
+
+    .section-title{
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title h2{
+      margin: 0 0 .55rem;
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      letter-spacing: -.03em;
+    }
+
+    .section-title p{
+      color: var(--muted);
+      max-width: 70ch;
+      margin: 0;
+    }
+
+    .grid-3{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .card{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3{
+      margin: 0 0 .6rem;
+      font-size: 1.1rem;
+    }
+
+    .card p{
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .card-icon{
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      color: var(--primary-dark);
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+
+    .products{
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .product{
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .product-img{
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, rgba(31,138,112,.15), rgba(15,39,66,.18));
+      position: relative;
+    }
+
+    .product-img img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge-state{
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(255,255,255,.92);
+      color: var(--accent);
+      padding: .4rem .7rem;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 800;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .product-body{
+      padding: 1.1rem 1.1rem 1.2rem;
+    }
+
+    .product-body h3{
+      margin-bottom: .35rem;
+    }
+
+    .product-meta{
+      color: var(--muted);
+      font-size: .95rem;
+      margin-bottom: .85rem;
+    }
+
+    .specs{
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1rem;
+      display: grid;
+      gap: .45rem;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .price{
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: .9rem;
+    }
+
+    .service-list{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .service{
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .service .card-icon{
+      flex: 0 0 52px;
+      margin-bottom: 0;
+    }
+
+    form{
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-grid{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    label{
+      display: block;
+      font-weight: 700;
+      margin-bottom: .4rem;
+    }
+
+    input, select, textarea{
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: .95rem 1rem;
+      background: white;
+      font: inherit;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(31,138,112,.55);
+      box-shadow: 0 0 0 4px rgba(31,138,112,.12);
+    }
+
+    textarea{
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-actions{
+      display: flex;
+      flex-wrap: wrap;
+      gap: .85rem;
+      align-items: center;
+    }
+
+    footer{
+      padding: 2.2rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .footer-grid{
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .legal a{
+      color: var(--primary-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid, .grid-3, .products, .service-list, .footer-grid, .form-grid{
+        grid-template-columns: 1fr;
+      }
+      .hero{
+        padding-top: 3.5rem;
+      }
+      nav ul{
+        gap: .8rem;
+      }
+    }
+
+    @media (max-width: 560px){
+      .nav{
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      h1{
+        font-size: 2.4rem;
+      }
+      .btn{
+        width: 100%;
+      }
+      .cta-row{
+        width: 100%;
+      }
+      .form-actions{
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#accueil" aria-label="SaveTronik accueil">
+        <span class="logo-mark">S</span>
+        <span>SaveTronik</span>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#mission">Notre Mission</a></li>
+          <li><a href="#stock">Notre Stock</a></li>
+          <li><a href="#don">Faire un don matériel</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section id="accueil" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">Hacktivisme éthique · Éco-Tech · Souveraineté locale</div>
+          <h1>Le reconditionnement qui protège la planète et rend la technologie accessible.</h1>
+          <p class="lead">
+            SaveTronik récupère, répare et redistribue du matériel informatique et réseau inutilisé à prix solidaire.
+            À Provin et dans tout le territoire local, nous aidons les micro-entrepreneurs et associations à s’équiper
+            sans dépendre des géants du cloud.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#don">Faire don de matériel</a>
+            <a class="btn btn-secondary" href="#stock">Voir notre stock solidaire</a>
+          </div>
+
+          <p style="color: var(--muted); margin: 0;">
+            Entreprises : votre don peut s’inscrire dans une démarche de mécénat matériel utile, concret et traçable.
+          </p>
+        </div>
+
+        <aside class="hero-card" aria-label="Résumé de l'association">
+          <h2>Une technologie utile, locale et souveraine</h2>
+          <p>
+            Nous remettons en circulation des serveurs, postes, switches et ordinateurs portables pour permettre aux
+            petites structures d’héberger leurs propres services et de garder la maîtrise de leurs données.
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>100 %</strong>
+              <span>Associatif et transparent</span>
+            </div>
+            <div class="stat">
+              <strong>Prix coûtant</strong>
+              <span>Redistribution solidaire</span>
+            </div>
+            <div class="stat">
+              <strong>Réemploi</strong>
+              <span>Moins de gaspillage électronique</span>
+            </div>
+            <div class="stat">
+              <strong>Local</strong>
+              <span>Action ancrée à Provin</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="mission">
+      <div class="container">
+        <div class="section-title">
+          <h2>Pourquoi SaveTronik ?</h2>
+          <p>
+            Notre mission tient en trois engagements simples : éviter le gaspillage, soutenir l’autonomie numérique
+            locale et garantir une gestion 100 % associative et transparente.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">♻</div>
+            <h3>Stop au gaspillage</h3>
+            <p>
+              On récupère ce dont vous ne vous servez plus au lieu de jeter. Chaque machine remise en état prolonge sa
+              durée de vie et réduit l’empreinte environnementale du numérique.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⛭</div>
+            <h3>Souveraineté des données</h3>
+            <p>
+              Nous équipons les associations et micro-entrepreneurs pour qu’ils s’auto-hébergent sans dépendre d’AWS ou
+              du Big Tech, avec des solutions adaptées à leurs usages réels.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">€</div>
+            <h3>100 % associatif et transparent</h3>
+            <p>
+              L’intégralité de l’argent gagné sert exclusivement à faire vivre l’association et financer nos outils.
+              Aucun profit externe, aucune logique spéculative.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stock">
+      <div class="container">
+        <div class="section-title">
+          <h2>Notre stock solidaire</h2>
+          <p>
+            Exemples d’équipements reconditionnés disponibles selon arrivages. Chaque fiche peut évoluer avec les
+            caractéristiques exactes du matériel en stock.
+          </p>
+        </div>
+
+        <div class="products">
+          <article class="card product">
+            <div class="product-img">
+              <span class="badge-state">Reconditionné</span>
+              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80" alt="Serveur reconditionné en rack" />
+            </div>
+            <div class="product-body">
+              <h3>Serveur reconditionné Pro</h3>
+              <div class="product-meta">Idéal pour auto-hébergement, NAS, services internes</div>
+              <ul class="specs">
+                <li>Processeur Xeon 8 cœurs</li>
+                <li>32 Go RAM ECC</li>
+                <li>2 x SSD 480 Go</li>
+                <li>Double alimentation</li>
+              </ul>
+              <div class="price">Prix solidaire : 280 €</div>
+              <a class="btn btn-secondary" href="#contact">Nous contacter pour réserver</a>
+            </div>
+          </article>
+
+          <article class="card product">
+            <div class="product-img">
+              <span class="badge-state">Très bon état</span>
+              <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80" alt="Ordinateur portable professionnel reconditionné" />
+            </div>
+            <div class="product-body">
+              <h3>PC Portable Pro</h3>
+              <div class="product-meta">Bureautique, télétravail, administration associative</div>
+              <ul class="specs">
+                <li>Écran 14 pouces Full HD</li>
+                <li>16 Go RAM</li>
+                <li>SSD 512 Go</li>
+                <li>Windows ou Linux au choix</li>
+              </ul>
+              <div class="price">Prix solidaire : 190 €</div>
+              <a class="btn btn-secondary" href="#contact">Nous contacter pour réserver</a>
+            </div>
+          </article>
+
+          <article class="card product">
+            <div class="product-img">
+              <span class="badge-state">Testé</span>
+              <img src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=1200&q=80" alt="Switch réseau reconditionné" />
+            </div>
+            <div class="product-body">
+              <h3>Switch Réseau Gigabit</h3>
+              <div class="product-meta">Pour structurer un réseau local stable et fiable</div>
+              <ul class="specs">
+                <li>8 ports Gigabit</li>
+                <li>Faible consommation</li>
+                <li>Silencieux</li>
+                <li>Prêt à l’emploi</li>
+              </ul>
+              <div class="price">Prix solidaire : 45 €</div>
+              <a class="btn btn-secondary" href="#contact">Nous contacter pour réserver</a>
+            </div>
+          </article>
+
+          <article class="card product">
+            <div class="product-img">
+              <span class="badge-state">Comme neuf</span>
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Mini PC reconditionné pour serveur local" />
+            </div>
+            <div class="product-body">
+              <h3>Mini PC Serveur</h3>
+              <div class="product-meta">Solution compacte pour hébergement local et services légers</div>
+              <ul class="specs">
+                <li>CPU basse consommation</li>
+                <li>8 Go RAM</li>
+                <li>SSD 256 Go</li>
+                <li>Format silencieux</li>
+              </ul>
+              <div class="price">Prix solidaire : 120 €</div>
+              <a class="btn btn-secondary" href="#contact">Nous contacter pour réserver</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>Ce que nous faisons</h2>
+          <p>
+            Nos services sont pensés pour simplifier le don, sécuriser les données et remettre vite en circulation du
+            matériel utile.
+          </p>
+        </div>
+
+        <div class="service-list">
+          <article class="card service">
+            <div class="card-icon">↯</div>
+            <div>
+              <h3>Collecte et débarras gratuit pour les entreprises</h3>
+              <p>
+                Nous récupérons le matériel inutilisé directement auprès des structures partenaires, avec une logique de
+                proximité et de réemploi.
+              </p>
+            </div>
+          </article>
+
+          <article class="card service">
+            <div class="card-icon">⟲</div>
+            <div>
+              <h3>Effacement sécurisé des données et reconditionnement</h3>
+              <p>
+                Nous procédons à l’effacement sécurisé des supports, au diagnostic, à la réparation et à la remise en
+                état des équipements pour une seconde vie fiable.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="don">
+      <div class="container">
+        <div class="section-title">
+          <h2>Don de matériel ou réservation</h2>
+          <p>
+            Ce formulaire sert à la fois à planifier un don de matériel et à demander un équipement du stock solidaire.
+          </p>
+        </div>
+
+        <div class="card">
+          <form>
+            <div class="form-grid">
+              <div>
+                <label for="nom">Nom / Structure</label>
+                <input id="nom" name="nom" type="text" placeholder="Votre nom ou celui de votre structure" />
+              </div>
+              <div>
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" placeholder="contact@exemple.fr" />
+              </div>
+              <div>
+                <label for="tel">Téléphone</label>
+                <input id="tel" name="tel" type="tel" placeholder="06 00 00 00 00" />
+              </div>
+              <div>
+                <label for="objet">Votre demande</label>
+                <select id="objet" name="objet">
+                  <option>Je souhaite faire un don de matériel</option>
+                  <option>Je souhaite réserver un équipement</option>
+                  <option>Je souhaite un rappel pour échanger sur un besoin</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="message">Détails du matériel ou du besoin</label>
+              <textarea id="message" name="message" placeholder="Décrivez le matériel, ses quantités, son état, ou le besoin de votre association / micro-entreprise."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+              <span style="color: var(--muted);">Entreprises : le don peut être valorisé dans une démarche de mécénat matériel.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact</h2>
+          <p>
+            SaveTronik est basée à Provin, en France. Nous sommes disponibles pour organiser un don, parler d’un besoin
+            matériel ou étudier une mise à disposition solidaire.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Adresse</h3>
+            <p>SaveTronik<br />Provin, France</p>
+          </article>
+          <article class="card">
+            <h3>Message direct</h3>
+            <p>contact@savetronik.fr</p>
+          </article>
+          <article class="card">
+            <h3>Engagement</h3>
+            <p>Association 100 % non lucrative, au service du réemploi et de la sobriété numérique.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="color: var(--text);">SaveTronik</strong>
+        <p style="margin: .4rem 0 0;">
+          Association de reconditionnement informatique et électronique à Provin, dédiée au réemploi, à la solidarité
+          locale et à l’indépendance technologique.
+        </p>
+      </div>
+
+      <div class="legal">
+        <p style="margin-top: 0;">
+          <a href="#contact">Mentions légales</a> · <a href="#contact">Politique de confidentialité</a> · <a href="#contact">Contact</a>
+        </p>
+        <p style="margin-bottom: 0;">
+          Rappel : l’intégralité des ressources sert uniquement à faire vivre l’association et financer ses outils.
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
