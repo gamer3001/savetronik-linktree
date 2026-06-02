@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaveTronik - Reconditionnement Informatique Solidaire & Souverain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-emerald-500 selection:text-white">
+
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="flex items-center gap-2">
+                    <svg class="h-8 w-8 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 012-2h10a2 2 0 012 2m-14 0a2 2 0 002 2h10a2 2 0 002-2M7 8h10M7 16h10" />
+                    </svg>
+                    <span class="text-2xl font-black tracking-tight">SAVE<span class="text-emerald-600">TRONIK</span></span>
+                </a>
+                
+                <nav class="hidden md:flex space-x-8 text-sm font-semibold">
+                    <a href="#mission" class="hover:text-emerald-600 transition-colors">Notre Mission</a>
+                    <a href="#stock" class="hover:text-emerald-600 transition-colors">Notre Stock</a>
+                    <a href="#services" class="hover:text-emerald-600 transition-colors">Nos Services</a>
+                </nav>
+
+                <div class="hidden md:flex gap-4">
+                    <a href="#contact" class="px-5 py-2.5 bg-slate-900 text-white text-sm font-bold rounded-md hover:bg-slate-800 transition-all">
+                        Faire un don
+                    </a>
+                    <a href="#contact" class="px-5 py-2.5 bg-emerald-600 text-white text-sm font-bold rounded-md hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-500/30">
+                        Nous contacter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="relative bg-slate-900 text-white overflow-hidden py-24 lg:py-32">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-0 -left-4 w-72 h-72 bg-emerald-500 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+                <div class="absolute top-0 -right-4 w-72 h-72 bg-emerald-300 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
+            </div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-sm font-medium mb-8">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15H19" /></svg>
+                    Association Loi 1901 - Basée à Provin (Hauts-de-France)
+                </div>
+                <h1 class="text-4xl md:text-7xl font-black tracking-tight mb-6 leading-tight">
+                    La technologie qui a du sens. <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
+                        Reprenez le contrôle.
+                    </span>
+                </h1>
+                <p class="mt-4 max-w-3xl mx-auto text-xl text-slate-300 font-light mb-10 leading-relaxed">
+                    Nous récupérons le matériel informatique inutilisé pour l'arracher au gaspillage. 
+                    Notre mission : équiper les micro-entrepreneurs et associations locales à prix coûtant pour qu'ils 
+                    s'auto-hébergent et redeviennent 100% souverains de leurs données.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#contact" class="px-8 py-4 bg-emerald-600 text-white font-bold rounded-md hover:bg-emerald-500 transition-all flex items-center justify-center gap-2 group">
+                        Faire don de matériel
+                        <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                    </a>
+                    <a href="#stock" class="px-8 py-4 bg-slate-800 text-white font-bold rounded-md hover:bg-slate-700 border border-slate-700 transition-all flex items-center justify-center">
+                        Voir notre stock solidaire
+                    </a>
+                </div>
+                <p class="mt-4 text-xs text-slate-400">Entreprises : vos dons de matériel peuvent ouvrir droit au mécénat.</p>
+            </div>
+        </section>
+
+        <section id="mission" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-black text-slate-900 mb-4">Pourquoi SaveTronik ?</h2>
+                    <div class="w-20 h-1 bg-emerald-600 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-12">
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl hover:border-emerald-100 transition-all group">
+                        <div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 15H19" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Stop au gaspillage</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Des milliers de serveurs et PC dorment dans des placards ou finissent à la benne. Nous récupérons ce dont vous ne vous servez plus pour lui donner une seconde vie utile et locale.
+                        </p>
+                    </div>
+
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl hover:border-emerald-100 transition-all group">
+                        <div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Souveraineté des données</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Ne dépendez plus d'AWS ou des géants du cloud. Nous équipons les petites structures avec les serveurs nécessaires pour auto-héberger leurs propres services, en toute liberté.
+                        </p>
+                    </div>
+
+                    <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:shadow-xl hover:border-emerald-100 transition-all group">
+                        <div class="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-7 h-7 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">100% Associatif & Transparent</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Pas de course au profit. Le matériel est redistribué à prix coûtant. L'intégralité des revenus sert exclusivement à payer nos locaux, nos outils de réparation et faire vivre l'association.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stock" class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-black text-slate-900 mb-4">Notre Stock Solidaire</h2>
+                        <p class="text-slate-600 max-w-2xl">Exemples de matériels actuellement reconditionnés. Nos stocks tournent vite, contactez-nous pour réserver.</p>
+                    </div>
+                    <a href="#contact" class="text-emerald-600 font-bold hover:text-emerald-700 flex items-center gap-1">
+                        Faire une demande sur mesure 
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                    </a>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-lg transition-all flex flex-col">
+                        <div class="h-48 bg-slate-200 flex items-center justify-center relative">
+                            <svg class="w-16 h-16 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 012-2h10a2 2 0 012 2m-14 0a2 2 0 002 2h10a2 2 0 002-2M7 8h10M7 16h10" /></svg>
+                            <div class="absolute top-4 left-4 px-3 py-1 bg-emerald-500 text-white text-xs font-bold rounded-md">
+                                Idéal Auto-hébergement
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-bold text-slate-900">Serveur Dell PowerEdge</h3>
+                                <span class="text-2xl font-black text-emerald-600">80€</span>
+                            </div>
+                            <p class="text-sm text-slate-500 mb-4">Format 1U - Parfait pour lancer son cloud associatif (Nextcloud, Proxmox).</p>
+                            <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 5h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2z" /></svg>
+                                    Xeon E5, 32 Go RAM ECC
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.58 4 8 4s8-1.79 8-4M4 7c0-2.21 3.58-4 8-4s8 1.79 8 4m0 5c0 2.21-3.58 4-8 4s-8-1.79-8-4" /></svg>
+                                    2x 1To SSD (Neufs)
+                                </li>
+                            </ul>
+                            <div class="mt-auto">
+                                <a href="#contact" class="w-full block text-center px-4 py-2.5 bg-slate-900 text-white font-bold rounded-md hover:bg-slate-800 transition-colors">
+                                    Contacter pour réserver
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-lg transition-all flex flex-col">
+                        <div class="h-48 bg-slate-200 flex items-center justify-center relative">
+                            <svg class="w-16 h-16 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                            <div class="absolute top-4 left-4 px-3 py-1 bg-slate-900 text-white text-xs font-bold rounded-md">
+                                Grade A - Reconditionné
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-bold text-slate-900">PC Portable ThinkPad Pro</h3>
+                                <span class="text-2xl font-black text-emerald-600">120€</span>
+                            </div>
+                            <p class="text-sm text-slate-500 mb-4">Machine increvable, idéale pour la bureautique d'une jeune micro-entreprise.</p>
+                            <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 5h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2z" /></svg>
+                                    Intel i5 8ème Gen, 16 Go RAM
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.58 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.58 4 8 4s8-1.79 8-4M4 7c0-2.21 3.58-4 8-4s8 1.79 8 4m0 5c0 2.21-3.58 4-8 4s-8-1.79-8-4" /></svg>
+                                    256 Go NVMe, Batterie > 85%
+                                </li>
+                            </ul>
+                            <div class="mt-auto">
+                                <a href="#contact" class="w-full block text-center px-4 py-2.5 bg-slate-900 text-white font-bold rounded-md hover:bg-slate-800 transition-colors">
+                                    Contacter pour réserver
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200 hover:shadow-lg transition-all flex flex-col">
+                        <div class="h-48 bg-slate-200 flex items-center justify-center relative">
+                            <svg class="w-16 h-16 text-slate-400 rotate-90" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 012-2h10a2 2 0 012 2m-14 0a2 2 0 002 2h10a2 2 0 002-2M7 8h10M7 16h10" /></svg>
+                            <div class="absolute top-4 left-4 px-3 py-1 bg-slate-900 text-white text-xs font-bold rounded-md">
+                                Testé & Nettoyé
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-bold text-slate-900">Switch Réseau Cisco/HP</h3>
+                                <span class="text-2xl font-black text-emerald-600">35€</span>
+                            </div>
+                            <p class="text-sm text-slate-500 mb-4">Pour créer une infrastructure réseau locale fiable sans casser la tirelire.</p>
+                            <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 5h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2z" /></svg>
+                                    24 Ports Gigabit
+                                </li>
+                                <li class="flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                                    Manageable L2/L3
+                                </li>
+                            </ul>
+                            <div class="mt-auto">
+                                <a href="#contact" class="w-full block text-center px-4 py-2.5 bg-slate-900 text-white font-bold rounded-md hover:bg-slate-800 transition-colors">
+                                    Contacter pour réserver
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-24 bg-white border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-3xl md:text-4xl font-black text-slate-900 mb-6">Ce que l'on fait pour vous.</h2>
+                        <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                            SaveTronik ne se contente pas de stocker du matériel. Nous offrons un service complet de bout en bout pour garantir la sécurité de vos données et le bon fonctionnement des machines reconditionnées.
+                        </p>
+                        
+                        <div class="space-y-8">
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h8a1 1 0 001-1zm0 0h10v3a1 1 0 01-1 1h-7a1 1 0 01-1-1v-3zM17 10h.01M3 21h18" /></svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-slate-900 mb-2">Collecte et débarras gratuit</h4>
+                                    <p class="text-slate-600">Vous êtes une entreprise renouvelant son parc IT ? Nous nous déplaçons gratuitement dans les Hauts-de-France pour collecter vos anciens équipements encombrants.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <div class="flex-shrink-0 w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-slate-900 mb-2">Effacement sécurisé & Reconditionnement</h4>
+                                    <p class="text-slate-600">La confidentialité avant tout. Tous les supports de stockage sont purgés via des méthodes certifiées avant toute installation de systèmes libres (Linux) et réintégration dans notre stock.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-900 rounded-2xl p-8 relative overflow-hidden h-96 shadow-2xl flex items-center justify-center">
+                        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-400 via-transparent to-transparent"></div>
+                        <div class="text-emerald-500 font-mono text-sm leading-relaxed opacity-70 w-full">
+                            <p>❯ wiping /dev/sda ... [OK]</p>
+                            <p>❯ rewriting sectors ... [100%]</p>
+                            <p>❯ installing core OS ... [OK]</p>
+                            <p>❯ securing bootloader ... [OK]</p>
+                            <p>❯ initializing sovereignty protocol ...</p>
+                            <p class="mt-4 text-emerald-300 font-bold">SYSTEM READY FOR REUSE.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-24 bg-emerald-600">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+                    
+                    <div class="md:w-5/12 bg-slate-900 p-10 text-white flex flex-col justify-between relative overflow-hidden">
+                        <div class="relative z-10">
+                            <h3 class="text-3xl font-black mb-4">Passons à l'action.</h3>
+                            <p class="text-slate-300 mb-8">Que vous souhaitiez faire un don matériel ou équiper votre structure, notre équipe vous répondra sous 48h.</p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-4 text-slate-300">
+                                    <svg class="w-6 h-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                    <span>Basé à Provin, 59185<br>Hauts-de-France</span>
+                                </div>
+                                <div class="flex items-center gap-4 text-slate-300">
+                                    <svg class="w-6 h-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                                    <span>contact@savetronik.fr</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-emerald-600 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+                    </div>
+
+                    <div class="md:w-7/12 p-10">
+                        <form class="space-y-6">
+                            <div>
+                                <label for="objet" class="block text-sm font-bold text-slate-700 mb-2">Objet de votre demande</label>
+                                <select id="objet" class="w-full px-4 py-3 rounded-md border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-slate-50">
+                                    <option>Je souhaite faire un don de matériel (Entreprise / Particulier)</option>
+                                    <option>Je souhaite acheter du matériel à prix solidaire</option>
+                                    <option>Autre demande (Partenariat, Info)</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="nom" class="block text-sm font-bold text-slate-700 mb-2">Nom / Structure</label>
+                                    <input type="text" id="nom" placeholder="Votre nom ou asso" class="w-full px-4 py-3 rounded-md border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-slate-50">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-bold text-slate-700 mb-2">Email</label>
+                                    <input type="email" id="email" placeholder="email@exemple.fr" class="w-full px-4 py-3 rounded-md border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-slate-50">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-bold text-slate-700 mb-2">Votre message</label>
+                                <textarea id="message" rows="4" placeholder="Décrivez le matériel à donner ou vos besoins d'infrastructure..." class="w-full px-4 py-3 rounded-md border border-slate-300 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition-all bg-slate-50 resize-none"></textarea>
+                            </div>
+
+                            <button type="button" class="w-full px-6 py-4 bg-emerald-600 text-white font-bold rounded-md hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-500/30 flex justify-center items-center gap-2">
+                                Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <svg class="h-6 w-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 012-2h10a2 2 0 012 2m-14 0a2 2 0 002 2h10a2 2 0 002-2M7 8h10M7 16h10" /></svg>
+                <span class="text-xl font-black tracking-tight text-white">SAVE<span class="text-emerald-600">TRONIK</span></span>
+            </div>
+            
+            <div class="text-sm text-center md:text-left">
+                <p class="font-bold text-slate-300 mb-1">Association Loi 1901 à but non lucratif.</p>
+                <p>100% de nos revenus sont réinvestis pour notre mission sociale et écologique.</p>
+            </div>
+
+            <div class="text-sm flex flex-col items-center md:items-end gap-2">
+                <p>Basé à Provin, France.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-emerald-400 transition-colors">Mentions légales</a>
+                    <a href="#" class="hover:text-emerald-400 transition-colors">Politique de confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

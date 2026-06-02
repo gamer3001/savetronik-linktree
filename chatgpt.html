@@ -1,0 +1,502 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaveTronik - Reconditionnement Informatique Solidaire</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --primary:#22c55e;
+    --primary-dark:#16a34a;
+    --dark:#0f172a;
+    --gray:#64748b;
+    --light:#f8fafc;
+    --white:#ffffff;
+    --border:#e2e8f0;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--light);
+    color:var(--dark);
+    line-height:1.6;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    z-index:1000;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1rem 0;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:800;
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    gap:2rem;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--dark);
+    font-weight:600;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(rgba(15,23,42,.85),rgba(15,23,42,.85)),
+    url('https://images.unsplash.com/photo-1518770660439-4636190af475');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    text-align:center;
+}
+
+.hero-content{
+    max-width:900px;
+    margin:auto;
+}
+
+.hero h1{
+    font-size:3.5rem;
+    margin-bottom:1rem;
+}
+
+.hero p{
+    font-size:1.2rem;
+    margin-bottom:2rem;
+}
+
+.btn-group{
+    display:flex;
+    justify-content:center;
+    gap:1rem;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 28px;
+    border:none;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:700;
+    transition:.3s;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+}
+
+.btn-secondary{
+    border:2px solid white;
+    color:white;
+}
+
+.btn-secondary:hover{
+    background:white;
+    color:var(--dark);
+}
+
+section{
+    padding:100px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.5rem;
+    margin-bottom:3rem;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:2rem;
+}
+
+.card{
+    background:white;
+    padding:2rem;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.card h3{
+    margin-bottom:1rem;
+    color:var(--primary);
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:2rem;
+}
+
+.product-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.product-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.product-content{
+    padding:1.5rem;
+}
+
+.badge{
+    display:inline-block;
+    background:#dcfce7;
+    color:#166534;
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:.85rem;
+    margin-bottom:1rem;
+}
+
+.price{
+    color:var(--primary);
+    font-size:1.8rem;
+    font-weight:800;
+    margin:1rem 0;
+}
+
+.services{
+    background:white;
+}
+
+.service-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:2rem;
+}
+
+.service{
+    padding:2rem;
+    border-left:5px solid var(--primary);
+    background:#f8fafc;
+}
+
+.contact-form{
+    background:white;
+    padding:2rem;
+    border-radius:20px;
+    max-width:800px;
+    margin:auto;
+}
+
+.form-group{
+    margin-bottom:1rem;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+}
+
+textarea{
+    min-height:150px;
+}
+
+footer{
+    background:var(--dark);
+    color:white;
+    text-align:center;
+    padding:2rem;
+}
+
+footer p{
+    margin:.5rem 0;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.4rem;
+}
+
+.nav-links{
+    display:none;
+}
+
+.section-title{
+    font-size:2rem;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container navbar">
+<div class="logo">SaveTronik</div>
+
+<nav class="nav-links">
+<a href="#accueil">Accueil</a>
+<a href="#mission">Notre Mission</a>
+<a href="#stock">Notre Stock</a>
+<a href="#don">Faire un Don</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="accueil">
+<div class="container hero-content">
+
+<h1>Réparer aujourd'hui pour construire le numérique de demain.</h1>
+
+<p>
+SaveTronik récupère, répare et redistribue du matériel informatique et réseau
+afin de lutter contre le gaspillage électronique tout en aidant les associations
+et micro-entrepreneurs à rester souverains de leurs données.
+</p>
+
+<div class="btn-group">
+<a href="#contact" class="btn btn-primary">
+Faire don de matériel
+</a>
+
+<a href="#stock" class="btn btn-secondary">
+Voir notre stock solidaire
+</a>
+</div>
+
+<p style="margin-top:20px;font-size:0.95rem;">
+Entreprises : vos dons matériels peuvent s'inscrire dans une démarche de mécénat.
+</p>
+
+</div>
+</section>
+
+<section id="mission">
+<div class="container">
+
+<h2 class="section-title">Pourquoi SaveTronik ?</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>♻️ Stop au gaspillage</h3>
+<p>
+Des milliers d'équipements fonctionnels sont jetés chaque année.
+Nous leur offrons une seconde vie au lieu qu'ils finissent en déchetterie.
+</p>
+</div>
+
+<div class="card">
+<h3>🔒 Souveraineté des données</h3>
+<p>
+Nous aidons associations et micro-entrepreneurs à s'auto-héberger
+sans dépendre des géants du cloud et du Big Tech.
+</p>
+</div>
+
+<div class="card">
+<h3>🤝 100 % Associatif</h3>
+<p>
+Chaque euro collecté sert exclusivement au fonctionnement de l'association,
+à l'achat d'outillage et au financement de nouvelles opérations de reconditionnement.
+</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="stock">
+
+<div class="container">
+
+<h2 class="section-title">Notre Stock Solidaire</h2>
+
+<div class="products">
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31" alt="">
+<div class="product-content">
+<span class="badge">Reconditionné</span>
+<h3>Dell PowerEdge R730</h3>
+<p>64 Go RAM • Xeon • RAID</p>
+<div class="price">180 €</div>
+<a href="#contact" class="btn btn-primary">Réserver</a>
+</div>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853" alt="">
+<div class="product-content">
+<span class="badge">Très bon état</span>
+<h3>ThinkPad T480</h3>
+<p>i5 • 16 Go • SSD 512 Go</p>
+<div class="price">140 €</div>
+<a href="#contact" class="btn btn-primary">Réserver</a>
+</div>
+</div>
+
+<div class="product-card">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3" alt="">
+<div class="product-content">
+<span class="badge">Testé & Validé</span>
+<h3>Switch Cisco 24 Ports</h3>
+<p>Gigabit • Administrable</p>
+<div class="price">50 €</div>
+<a href="#contact" class="btn btn-primary">Réserver</a>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="services">
+
+<div class="container">
+
+<h2 class="section-title">Nos Services</h2>
+
+<div class="service-list">
+
+<div class="service">
+<h3>Collecte & Débarras Gratuit</h3>
+<p>
+Nous récupérons les équipements informatiques inutilisés auprès
+des entreprises, collectivités et associations.
+</p>
+</div>
+
+<div class="service">
+<h3>Effacement Sécurisé des Données</h3>
+<p>
+Les supports de stockage sont nettoyés selon des procédures
+garantissant la confidentialité des informations.
+</p>
+</div>
+
+<div class="service">
+<h3>Réparation & Reconditionnement</h3>
+<p>
+Chaque équipement est testé, réparé et préparé pour une nouvelle vie.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="container">
+
+<h2 class="section-title">Contact</h2>
+
+<form class="contact-form">
+
+<div class="form-group">
+<input type="text" placeholder="Nom / Organisation">
+</div>
+
+<div class="form-group">
+<input type="email" placeholder="Email">
+</div>
+
+<div class="form-group">
+<select>
+<option>Je souhaite...</option>
+<option>Faire un don de matériel</option>
+<option>Acheter un équipement</option>
+<option>Demander une information</option>
+</select>
+</div>
+
+<div class="form-group">
+<textarea placeholder="Votre message"></textarea>
+</div>
+
+<button class="btn btn-primary">
+Envoyer la demande
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+
+<p><strong>SaveTronik</strong> - Provin, France</p>
+
+<p>
+Association de réemploi informatique, électronique et réseau.
+</p>
+
+<p>
+100 % associatif • Prix solidaires • Économie circulaire
+</p>
+
+<p>
+© 2026 SaveTronik - Tous droits réservés
+</p>
+
+</footer>
+
+</body>
+</html>
+```

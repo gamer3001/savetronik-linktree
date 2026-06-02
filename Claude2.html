@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaveTronik — Reconditionnement solidaire & souveraineté numérique</title>
+  <meta name="description" content="Association de reconditionnement informatique à Provin. Récupération, réparation et redistribution de matériel informatique à prix solidaire." />
+
+  <!-- Google Fonts : Syne (display) + IBM Plex Mono (tech accent) + Instrument Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================
+       DESIGN TOKENS & VARIABLES
+    ================================================ */
+    :root {
+      --green-vivid:   #1dbb6e;
+      --green-mid:     #15924f;
+      --green-deep:    #0d6638;
+      --green-tint:    #edfaf3;
+      --anthracite:    #151c23;
+      --navy:          #0e1a2b;
+      --steel:         #1f3044;
+      --slate:         #354d61;
+      --muted:         #6b8298;
+      --smoke:         #e8edf2;
+      --white:         #f8fafc;
+      --accent-amber:  #f5a623;
+
+      --font-display:  'Syne', sans-serif;
+      --font-body:     'Instrument Sans', sans-serif;
+      --font-mono:     'IBM Plex Mono', monospace;
+
+      --radius-sm:  6px;
+      --radius-md:  12px;
+      --radius-lg:  20px;
+      --radius-xl:  32px;
+
+      --shadow-card: 0 2px 8px rgba(13,22,32,.06), 0 8px 32px rgba(13,22,32,.08);
+      --shadow-lg:   0 8px 40px rgba(13,22,32,.15);
+    }
+
+    /* ================================================
+       RESET & BASE
+    ================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--anthracite);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ================================================
+       UTILITY CLASSES
+    ================================================ */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+    }
+
+    .section { padding: 6rem 0; }
+    .section--dark { background: var(--navy); color: var(--white); }
+    .section--tinted { background: var(--green-tint); }
+    .section--smoke { background: var(--smoke); }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--green-vivid);
+      margin-bottom: .75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--anthracite);
+      margin-bottom: 1rem;
+    }
+
+    .section--dark .section-title { color: var(--white); }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--slate);
+      max-width: 600px;
+      margin-bottom: 3rem;
+    }
+    .section--dark .section-sub { color: var(--muted); }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: .95rem;
+      padding: .75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--green-vivid);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--green-mid); box-shadow: 0 6px 20px rgba(29,187,110,.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--anthracite);
+      border-color: var(--anthracite);
+    }
+    .btn-outline:hover { background: var(--anthracite); color: #fff; }
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,.5);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,.12); border-color: #fff; }
+
+    /* BADGE */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .3rem .65rem;
+      border-radius: 999px;
+    }
+    .badge--green  { background: #d0f5e3; color: var(--green-deep); }
+    .badge--amber  { background: #fef3d8; color: #a06500; }
+    .badge--blue   { background: #dbeafe; color: #1d4ed8; }
+    .badge--dot::before {
+      content: '';
+      display: inline-block;
+      width: .45rem; height: .45rem;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* GRID HELPERS */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* ================================================
+       NOISE TEXTURE OVERLAY (Decorative)
+    ================================================ */
+    .noise-overlay {
+      position: relative;
+    }
+    .noise-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: .5;
+    }
+
+    /* ================================================
+       HEADER / NAV
+    ================================================ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248,250,252,.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(29,187,110,.12);
+      transition: box-shadow .2s;
+    }
+    .site-header.scrolled { box-shadow: 0 2px 20px rgba(13,22,32,.08); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 2rem;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--anthracite);
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--anthracite);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .logo-icon svg { width: 20px; height: 20px; }
+    .logo span { color: var(--green-vivid); }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: .25rem;
+    }
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--slate);
+      padding: .4rem .75rem;
+      border-radius: var(--radius-sm);
+      transition: color .15s, background .15s;
+    }
+    .nav-links a:hover { color: var(--anthracite); background: var(--smoke); }
+
+    .nav-cta { margin-left: .75rem; }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: .4rem;
+      border: none;
+      background: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--anthracite);
+      border-radius: 2px;
+      transition: transform .2s, opacity .2s;
+    }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      padding: 1rem 1.5rem 1.5rem;
+      border-top: 1px solid var(--smoke);
+      background: var(--white);
+      gap: .25rem;
+    }
+    .mobile-nav a {
+      font-weight: 500;
+      color: var(--slate);
+      padding: .65rem .5rem;
+      border-bottom: 1px solid var(--smoke);
+    }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav.open { display: flex; }
+
+    /* ================================================
+       HERO SECTION
+    ================================================ */
+    .hero {
+      position: relative;
+      background: var(--navy);
+      overflow: hidden;
+      padding: 7rem 0 6rem;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Animated grid background */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(29,187,110,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29,187,110,.07) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    /* Glowing orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .25;
+      pointer-events: none;
+    }
+    .hero-orb--1 {
+      width: 500px; height: 500px;
+      background: var(--green-vivid);
+      top: -100px; right: -100px;
+    }
+    .hero-orb--2 {
+      width: 350px; height: 350px;
+      background: #1a6abf;
+      bottom: -50px; left: -80px;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    /* Terminal-style tag */
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      color: var(--green-vivid);
+      background: rgba(29,187,110,.1);
+      border: 1px solid rgba(29,187,110,.25);
+      padding: .4rem .8rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag::before { content: '> '; opacity: .6; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--green-vivid);
+    }
+
+    .hero-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.65);
+      max-width: 480px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      align-items: center;
+    }
+
+    .mecene-note {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      color: rgba(255,255,255,.4);
+      margin-top: .5rem;
+    }
+
+    /* Hero visual : terminal card */
+    .hero-terminal {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+    .terminal-bar {
+      background: rgba(255,255,255,.07);
+      padding: .75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .terminal-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .terminal-dot:nth-child(1) { background: #ff5f57; }
+    .terminal-dot:nth-child(2) { background: #febc2e; }
+    .terminal-dot:nth-child(3) { background: #28c840; }
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: rgba(255,255,255,.35);
+      margin-left: .5rem;
+    }
+    .terminal-body {
+      padding: 1.25rem 1.5rem;
+      font-family: var(--font-mono);
+      font-size: .8rem;
+      line-height: 2;
+    }
+    .t-prompt { color: var(--green-vivid); }
+    .t-cmd { color: rgba(255,255,255,.85); }
+    .t-out { color: rgba(255,255,255,.45); padding-left: 1rem; }
+    .t-out.green { color: var(--green-vivid); }
+    .t-cursor {
+      display: inline-block;
+      width: 8px; height: 14px;
+      background: var(--green-vivid);
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* Hero stats row */
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .stat-item { display: flex; flex-direction: column; }
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--green-vivid);
+    }
+    .stat-lbl {
+      font-size: .78rem;
+      color: rgba(255,255,255,.4);
+      font-family: var(--font-mono);
+    }
+
+    /* Hero scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      font-family: var(--font-mono);
+      font-size: .65rem;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.3);
+      z-index: 2;
+    }
+    .scroll-arrow {
+      width: 20px; height: 20px;
+      border-right: 2px solid rgba(255,255,255,.25);
+      border-bottom: 2px solid rgba(255,255,255,.25);
+      transform: rotate(45deg);
+      animation: scrollBounce .9s ease-in-out infinite alternate;
+    }
+    @keyframes scrollBounce { to { transform: rotate(45deg) translateY(4px); } }
+
+    /* ================================================
+       MISSION SECTION
+    ================================================ */
+    .mission-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: .5rem; }
+
+    .mission-card {
+      background: var(--white);
+      border: 1px solid rgba(29,187,110,.15);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .mission-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--green-vivid);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .mission-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(29,187,110,.35); }
+    .mission-card:hover::before { transform: scaleX(1); }
+
+    .mission-icon {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-sm);
+      background: var(--green-tint);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .mission-icon svg { width: 24px; height: 24px; stroke: var(--green-deep); }
+
+    .mission-card h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+    .mission-card p {
+      font-size: .93rem;
+      color: var(--slate);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    /* ================================================
+       STOCK / BOUTIQUE SOLIDAIRE
+    ================================================ */
+    .stock-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--smoke);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: var(--shadow-card);
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+    .product-img {
+      aspect-ratio: 4/3;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img svg { width: 64px; height: 64px; opacity: .35; stroke: #fff; }
+
+    /* Faux product image backgrounds */
+    .product-img--server  { background: linear-gradient(135deg, #0e1a2b 0%, #1a3350 100%); }
+    .product-img--laptop  { background: linear-gradient(135deg, #162030 0%, #2a4a62 100%); }
+    .product-img--switch  { background: linear-gradient(135deg, #0a1c10 0%, #1a4a2e 100%); }
+    .product-img--desktop { background: linear-gradient(135deg, #1a1a2e 0%, #2e2e55 100%); }
+
+    .product-badge-float {
+      position: absolute;
+      top: .75rem; right: .75rem;
+    }
+
+    .product-body {
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: .6rem;
+    }
+    .product-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+    .product-specs {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    .product-price {
+      display: flex;
+      align-items: baseline;
+      gap: .4rem;
+      margin-top: auto;
+      padding-top: .75rem;
+      border-top: 1px solid var(--smoke);
+    }
+    .price-val {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--green-deep);
+    }
+    .price-note {
+      font-size: .75rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+    .product-btn {
+      margin-top: .75rem;
+      width: 100%;
+      justify-content: center;
+      font-size: .85rem;
+    }
+
+    /* ================================================
+       SERVICES SECTION
+    ================================================ */
+    .services-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .services-text { }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .service-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--green-vivid);
+      background: rgba(29,187,110,.1);
+      border: 1px solid rgba(29,187,110,.2);
+      width: 32px; height: 32px;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .service-content h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: .35rem;
+      color: var(--white);
+    }
+    .service-content p {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* Process visual */
+    .process-visual {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+    .process-step {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: .8rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .process-step:last-child { border-bottom: none; }
+    .process-icon {
+      width: 42px; height: 42px;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .process-icon svg { width: 20px; height: 20px; }
+    .process-icon--collect  { background: rgba(29,187,110,.15); }
+    .process-icon--collect svg  { stroke: var(--green-vivid); }
+    .process-icon--wipe     { background: rgba(245,166,35,.1); }
+    .process-icon--wipe svg     { stroke: var(--accent-amber); }
+    .process-icon--repair   { background: rgba(59,130,246,.1); }
+    .process-icon--repair svg   { stroke: #60a5fa; }
+    .process-icon--sell     { background: rgba(167,139,250,.1); }
+    .process-icon--sell svg     { stroke: #a78bfa; }
+
+    .process-info h5 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--white);
+    }
+    .process-info p { font-size: .8rem; color: var(--muted); }
+
+    /* ================================================
+       CONTACT SECTION
+    ================================================ */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info { }
+    .contact-info .section-title { color: var(--anthracite); }
+    .contact-info .section-sub { color: var(--slate); }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+      margin-top: 1.5rem;
+    }
+    .contact-item {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+    }
+    .contact-item-icon {
+      width: 38px; height: 38px;
+      background: var(--green-tint);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .contact-item-icon svg { width: 18px; height: 18px; stroke: var(--green-deep); }
+    .contact-item-text strong { font-weight: 600; font-size: .9rem; display: block; }
+    .contact-item-text span { font-size: .85rem; color: var(--slate); }
+
+    /* Form */
+    .contact-form {
+      background: var(--white);
+      border: 1px solid var(--smoke);
+      border-radius: var(--radius-xl);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-toggle {
+      display: flex;
+      background: var(--smoke);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      margin-bottom: 2rem;
+    }
+    .form-toggle-btn {
+      flex: 1;
+      text-align: center;
+      font-size: .85rem;
+      font-weight: 600;
+      padding: .55rem 1rem;
+      border-radius: calc(var(--radius-sm) - 2px);
+      cursor: pointer;
+      transition: background .2s, color .2s, box-shadow .2s;
+      color: var(--muted);
+      user-select: none;
+    }
+    .form-toggle-btn.active {
+      background: var(--white);
+      color: var(--anthracite);
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--slate);
+      margin-bottom: .4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: .9rem;
+      color: var(--anthracite);
+      background: var(--white);
+      border: 1.5px solid var(--smoke);
+      border-radius: var(--radius-sm);
+      padding: .7rem .9rem;
+      transition: border-color .15s, box-shadow .15s;
+      outline: none;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--green-vivid);
+      box-shadow: 0 0 0 3px rgba(29,187,110,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-submit { width: 100%; justify-content: center; margin-top: .5rem; }
+
+    .form-note {
+      text-align: center;
+      font-size: .75rem;
+      color: var(--muted);
+      margin-top: .75rem;
+      font-family: var(--font-mono);
+    }
+
+    /* ================================================
+       FOOTER
+    ================================================ */
+    .site-footer {
+      background: var(--anthracite);
+      color: rgba(255,255,255,.55);
+      padding: 3.5rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-brand .logo { color: var(--white); margin-bottom: .75rem; }
+    .footer-brand p { font-size: .85rem; line-height: 1.7; max-width: 240px; }
+    .footer-assoc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      color: var(--green-vivid);
+      background: rgba(29,187,110,.1);
+      border: 1px solid rgba(29,187,110,.2);
+      padding: .3rem .65rem;
+      border-radius: 999px;
+      margin-top: .75rem;
+    }
+
+    .footer-col h5 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: .5rem; }
+    .footer-col ul li a {
+      font-size: .85rem;
+      color: rgba(255,255,255,.5);
+      transition: color .15s;
+    }
+    .footer-col ul li a:hover { color: var(--green-vivid); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,.07);
+      font-size: .78rem;
+      font-family: var(--font-mono);
+    }
+
+    /* ================================================
+       SCROLL ANIMATIONS
+    ================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Stagger delays */
+    .reveal:nth-child(2) { transition-delay: .07s; }
+    .reveal:nth-child(3) { transition-delay: .14s; }
+    .reveal:nth-child(4) { transition-delay: .21s; }
+
+    /* ================================================
+       RESPONSIVE BREAKPOINTS
+    ================================================ */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stock-grid  { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner       { grid-template-columns: 1fr; }
+      .hero-terminal    { display: none; }
+      .hero             { min-height: auto; padding: 5rem 0; }
+      .mission-cards    { grid-template-columns: 1fr; }
+      .services-wrap    { grid-template-columns: 1fr; }
+      .contact-wrap     { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-links        { display: none; }
+      .nav-cta          { display: none; }
+      .nav-hamburger    { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      .section          { padding: 4rem 0; }
+      .stock-grid       { grid-template-columns: 1fr; }
+      .footer-grid      { grid-template-columns: 1fr; }
+      .footer-bottom    { flex-direction: column; text-align: center; }
+      .hero-stats       { flex-direction: column; gap: 1rem; }
+      .form-row         { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       HEADER / NAVIGATION
+  ================================================ -->
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <nav class="nav-inner">
+
+        <!-- Logo -->
+        <a href="#accueil" class="logo" aria-label="SaveTronik - Accueil">
+          <div class="logo-icon">
+            <!-- Chip / circuit icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="#1dbb6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="7" width="10" height="10" rx="1"/>
+              <path d="M9 7V4M12 7V4M15 7V4M9 17v3M12 17v3M15 17v3M7 9H4M7 12H4M7 15H4M17 9h3M17 12h3M17 15h3"/>
+            </svg>
+          </div>
+          Save<span>Tronik</span>
+        </a>
+
+        <!-- Desktop nav links -->
+        <ul class="nav-links" role="list">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#mission">Notre Mission</a></li>
+          <li><a href="#stock">Notre Stock</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <!-- CTA -->
+        <a href="#contact" class="btn btn-primary nav-cta">Faire un don de matériel</a>
+
+        <!-- Hamburger -->
+        <button class="nav-hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+      </nav>
+
+      <!-- Mobile menu -->
+      <div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Menu mobile">
+        <a href="#accueil"  onclick="closeMobileNav()">Accueil</a>
+        <a href="#mission"  onclick="closeMobileNav()">Notre Mission</a>
+        <a href="#stock"    onclick="closeMobileNav()">Notre Stock</a>
+        <a href="#services" onclick="closeMobileNav()">Services</a>
+        <a href="#contact"  onclick="closeMobileNav()">Contact</a>
+        <a href="#contact"  onclick="closeMobileNav()" class="btn btn-primary" style="margin-top:.5rem; justify-content:center;">Faire un don de matériel</a>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ================================================
+       SECTION HÉRO
+  ================================================ -->
+  <section id="accueil" class="hero noise-overlay">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb--1" aria-hidden="true"></div>
+    <div class="hero-orb hero-orb--2" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+
+      <!-- Texte gauche -->
+      <div class="hero-left">
+        <div class="hero-tag">Association loi 1901 — Provin, France</div>
+
+        <h1 class="hero-title">
+          Moins de déchets.<br>
+          Plus de <em>souveraineté</em><br>
+          numérique.
+        </h1>
+
+        <p class="hero-desc">
+          SaveTronik récupère, répare et redistribue le matériel informatique inutilisé aux associations et micro-entrepreneurs locaux — à prix coûtant, sans profit, sans cloud imposé.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary" style="padding:.85rem 1.75rem; font-size:1rem;">
+            <!-- Recycle icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Faire don de matériel
+          </a>
+          <a href="#stock" class="btn btn-outline-white" style="padding:.85rem 1.75rem; font-size:1rem;">
+            Voir notre stock solidaire →
+          </a>
+        </div>
+
+        <p class="mecene-note">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Don d'entreprise : éligible au mécénat (réduction fiscale 60 %)
+        </p>
+
+        <!-- Compteurs -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-val">100 %</span>
+            <span class="stat-lbl">Associatif &amp; transparent</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">0 €</span>
+            <span class="stat-lbl">De profit reversé</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-val">≠ AWS</span>
+            <span class="stat-lbl">Votre data reste chez vous</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Terminal déco -->
+      <div class="hero-terminal" aria-hidden="true">
+        <div class="terminal-bar">
+          <div class="terminal-dot"></div>
+          <div class="terminal-dot"></div>
+          <div class="terminal-dot"></div>
+          <span class="terminal-title">savetronik — reconditionnement@provin:~</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-prompt">$ </span><span class="t-cmd">scan --device "Dell PowerEdge R720"</span></div>
+          <div class="t-out">→ Diagnostic matériel en cours…</div>
+          <div class="t-out green">✓ CPU OK  ✓ RAM 48 GB  ✓ RAID 0/1</div>
+          <br>
+          <div><span class="t-prompt">$ </span><span class="t-cmd">wipe --standard NIST-800-88</span></div>
+          <div class="t-out green">✓ Effacement sécurisé — 7 passes</div>
+          <br>
+          <div><span class="t-prompt">$ </span><span class="t-cmd">install --os Debian 12 Bookworm</span></div>
+          <div class="t-out green">✓ Système installé et durci</div>
+          <br>
+          <div><span class="t-prompt">$ </span><span class="t-cmd">publish --price solidaire --stock SaveTronik</span></div>
+          <div class="t-out green">✓ Prêt pour un micro-entrepreneur local</div>
+          <br>
+          <span class="t-prompt">$ </span><span class="t-cursor"></span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll" aria-hidden="true">
+      <span>DÉFILER</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       SECTION MISSION
+  ================================================ -->
+  <section id="mission" class="section">
+    <div class="container">
+      <p class="section-label">Notre Mission</p>
+      <h2 class="section-title">Pourquoi SaveTronik&nbsp;?</h2>
+      <p class="section-sub">Trois raisons fondamentales qui guident chacune de nos actions au quotidien.</p>
+
+      <div class="mission-cards">
+
+        <!-- Carte 1 : Anti-gaspillage -->
+        <div class="mission-card reveal">
+          <div class="mission-icon">
+            <!-- Leaf icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 22c0-5.52 4.48-10 10-10s10 4.48 10 10"/>
+              <path d="M12 12C12 6.48 7.52 2 2 2c0 5.52 4.48 10 10 10z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="badge badge--green badge--dot" style="margin-bottom:.6rem;">Écologie</span>
+            <h3>Stop au gaspillage électronique</h3>
+          </div>
+          <p>
+            Les entreprises et particuliers jettent ou stockent des montagnes de matériel encore parfaitement fonctionnel. Nous le récupérons, nous le réparons et nous lui offrons une seconde vie utile — au lieu d'alimenter les décharges ou les centres de recyclage prématurément.
+          </p>
+        </div>
+
+        <!-- Carte 2 : Souveraineté -->
+        <div class="mission-card reveal">
+          <div class="mission-icon">
+            <!-- Shield icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="badge badge--blue badge--dot" style="margin-bottom:.6rem;">Souveraineté</span>
+            <h3>Vos données restent chez vous</h3>
+          </div>
+          <p>
+            AWS, Google Cloud, Microsoft Azure… Ces géants captent vos données et vous rendent dépendants. Nous équipons les associations et micro-entrepreneurs avec le matériel serveur nécessaire pour auto-héberger leurs services et rester <strong>100 % souverains</strong> de leur infrastructure numérique.
+          </p>
+        </div>
+
+        <!-- Carte 3 : Transparence -->
+        <div class="mission-card reveal">
+          <div class="mission-icon">
+            <!-- Eye / transparency icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <span class="badge badge--amber badge--dot" style="margin-bottom:.6rem;">Transparence</span>
+            <h3>100 % associatif, zéro profit</h3>
+          </div>
+          <p>
+            L'intégralité des ventes à prix coûtant sert exclusivement à financer les outils, les locaux et les besoins de l'association. Pas d'actionnaires, pas de dividendes, pas de profit externe. Ce que vous payez fait vivre le projet — rien d'autre.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       SECTION STOCK / BOUTIQUE SOLIDAIRE
+  ================================================ -->
+  <section id="stock" class="section section--smoke">
+    <div class="container">
+      <p class="section-label">Notre Stock</p>
+      <h2 class="section-title">Boutique solidaire</h2>
+      <p class="section-sub">Matériel reconditionné, testé et vendu à prix coûtant. Chaque euro va directement à l'association.</p>
+
+      <div class="stock-grid">
+
+        <!-- Produit 1 : Serveur -->
+        <div class="product-card reveal">
+          <div class="product-img product-img--server">
+            <!-- Server icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/>
+              <line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/>
+            </svg>
+            <div class="product-badge-float">
+              <span class="badge badge--green badge--dot">Disponible</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Dell PowerEdge R720</div>
+            <div class="product-specs">
+              2× Intel Xeon E5-2650 v2<br>
+              48 GB RAM DDR3 ECC<br>
+              2× 600 GB SAS 10k<br>
+              iDRAC7 · 1U rack
+            </div>
+            <div class="product-price">
+              <span class="price-val">180 €</span>
+              <span class="price-note">prix coûtant</span>
+            </div>
+            <a href="#contact" class="btn btn-primary product-btn">Nous contacter pour réserver</a>
+          </div>
+        </div>
+
+        <!-- Produit 2 : Laptop -->
+        <div class="product-card reveal">
+          <div class="product-img product-img--laptop">
+            <!-- Laptop icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9"/>
+              <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2z"/>
+            </svg>
+            <div class="product-badge-float">
+              <span class="badge badge--green badge--dot">Disponible</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Lenovo ThinkPad T490</div>
+            <div class="product-specs">
+              Intel Core i5-8265U<br>
+              16 GB RAM DDR4<br>
+              256 GB SSD NVMe<br>
+              14" FHD · Win 11 Pro
+            </div>
+            <div class="product-price">
+              <span class="price-val">95 €</span>
+              <span class="price-note">prix coûtant</span>
+            </div>
+            <a href="#contact" class="btn btn-primary product-btn">Nous contacter pour réserver</a>
+          </div>
+        </div>
+
+        <!-- Produit 3 : Switch réseau -->
+        <div class="product-card reveal">
+          <div class="product-img product-img--switch">
+            <!-- Network icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="8" width="20" height="8" rx="2"/>
+              <line x1="6" y1="12" x2="6.01" y2="12"/><line x1="10" y1="12" x2="10.01" y2="12"/>
+              <path d="M12 16v4M12 8V4M8 4h8"/>
+            </svg>
+            <div class="product-badge-float">
+              <span class="badge badge--amber badge--dot">Dernière unité</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">Cisco Catalyst 2960-X</div>
+            <div class="product-specs">
+              24× ports Gigabit PoE+<br>
+              4× ports SFP uplink<br>
+              Firmware mis à jour<br>
+              Rackable 1U
+            </div>
+            <div class="product-price">
+              <span class="price-val">45 €</span>
+              <span class="price-note">prix coûtant</span>
+            </div>
+            <a href="#contact" class="btn btn-primary product-btn">Nous contacter pour réserver</a>
+          </div>
+        </div>
+
+        <!-- Produit 4 : Desktop -->
+        <div class="product-card reveal">
+          <div class="product-img product-img--desktop">
+            <!-- Monitor icon -->
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+            <div class="product-badge-float">
+              <span class="badge badge--green badge--dot">Disponible</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-name">HP EliteDesk 800 G3</div>
+            <div class="product-specs">
+              Intel Core i7-6700<br>
+              16 GB RAM DDR4<br>
+              512 GB SSD SATA<br>
+              Format mini-tour · Ubuntu
+            </div>
+            <div class="product-price">
+              <span class="price-val">75 €</span>
+              <span class="price-note">prix coûtant</span>
+            </div>
+            <a href="#contact" class="btn btn-primary product-btn">Nous contacter pour réserver</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Note bas de boutique -->
+      <p style="text-align:center; margin-top:2.5rem; font-size:.88rem; color:var(--muted); font-family:var(--font-mono);">
+        Le stock évolue en permanence. Contactez-nous pour connaître les arrivées à venir.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       SECTION SERVICES
+  ================================================ -->
+  <section id="services" class="section section--dark noise-overlay">
+    <div class="container services-wrap">
+
+      <!-- Texte -->
+      <div class="services-text reveal">
+        <p class="section-label">Ce que l'on fait</p>
+        <h2 class="section-title">Nos services</h2>
+        <p class="section-sub">
+          De la collecte à la redistribution, nous prenons en charge l'intégralité du cycle de vie du matériel reconditionné.
+        </p>
+
+        <div class="service-list">
+
+          <div class="service-item">
+            <div class="service-num">01</div>
+            <div class="service-content">
+              <h4>Collecte &amp; débarras gratuit pour les entreprises</h4>
+              <p>Vous avez du matériel informatique ou réseau inutilisé qui prend de la place ? On vient le récupérer gratuitement, sur rendez-vous. Pour les entreprises, ce don est éligible au dispositif de mécénat (réduction fiscale de 60 %).</p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-num">02</div>
+            <div class="service-content">
+              <h4>Effacement sécurisé des données</h4>
+              <p>Chaque appareil subit un effacement conforme aux normes NIST 800-88 ou DoD 5220.22-M avant tout reconditionnement. Vos données ne quittent jamais votre machine de façon récupérable — garantie par attestation d'effacement.</p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-num">03</div>
+            <div class="service-content">
+              <h4>Reconditionnement &amp; remise en état</h4>
+              <p>Diagnostic complet, remplacement des pièces défectueuses, nettoyage, installation d'un système d'exploitation libre et sécurisé. Le matériel sort de nos mains comme neuf — ou presque.</p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="service-num">04</div>
+            <div class="service-content">
+              <h4>Redistribution solidaire à prix coûtant</h4>
+              <p>Associations, micro-entrepreneurs, porteurs de projets locaux : achetez votre matériel serveur ou bureautique à prix coûtant et démarrez votre auto-hébergement sans dépendre d'aucun GAFAM.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Processus visuel -->
+      <div class="process-visual reveal">
+        <p style="font-family:var(--font-mono); font-size:.72rem; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; margin-bottom:1.25rem;">Notre flux de travail</p>
+
+        <div class="process-step">
+          <div class="process-icon process-icon--collect">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 8l6-5 6 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <div class="process-info">
+            <h5>Collecte gratuite</h5>
+            <p>Récupération chez l'entreprise ou le particulier</p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-icon process-icon--wipe">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11m0 0H3m6 0h12M3 14v4a2 2 0 0 0 2 2h4M21 14v4a2 2 0 0 1-2 2h-4"/>
+            </svg>
+          </div>
+          <div class="process-info">
+            <h5>Effacement sécurisé</h5>
+            <p>Norme NIST 800-88 — attestation fournie</p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-icon process-icon--repair">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <div class="process-info">
+            <h5>Diagnostic &amp; réparation</h5>
+            <p>Test complet + remplacement des pièces HS</p>
+          </div>
+        </div>
+
+        <div class="process-step">
+          <div class="process-icon process-icon--sell">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+          </div>
+          <div class="process-info">
+            <h5>Redistribution solidaire</h5>
+            <p>Vente à prix coûtant aux structures locales</p>
+          </div>
+        </div>
+
+        <div style="margin-top:1.75rem; padding:1.25rem; background:rgba(29,187,110,.08); border:1px solid rgba(29,187,110,.15); border-radius:var(--radius-md);">
+          <p style="font-family:var(--font-mono); font-size:.78rem; color:var(--green-vivid); line-height:1.7;">
+            ♻️ &nbsp;0 % de profit reversé à l'extérieur.<br>
+            💾 &nbsp;100 % des recettes financent l'asso.<br>
+            🔒 &nbsp;Vos données effacées, vos serveurs chez vous.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       SECTION CONTACT
+  ================================================ -->
+  <section id="contact" class="section">
+    <div class="container contact-wrap">
+
+      <!-- Infos gauche -->
+      <div class="contact-info">
+        <p class="section-label">Nous contacter</p>
+        <h2 class="section-title">Donnez du matériel<br>ou équipez-vous</h2>
+        <p class="section-sub">
+          Que vous souhaitiez nous confier votre matériel inutilisé ou acquérir un équipement reconditionné, remplissez ce formulaire. Nous vous répondons sous 48 h.
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Adresse</strong>
+              <span>Provin, 59267 — Nord, France</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>E-mail</strong>
+              <span>contact@savetronik.fr</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+              </svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Collecte sur site</strong>
+              <span>Disponible sur rendez-vous (région Nord)</span>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Délai de réponse</strong>
+              <span>Sous 48 h ouvrées</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulaire -->
+      <div class="contact-form">
+
+        <!-- Toggle don / achat -->
+        <div class="form-toggle" role="tablist" aria-label="Type de demande">
+          <div class="form-toggle-btn active" id="tab-don" role="tab" aria-selected="true" onclick="switchTab('don')">
+            ♻️ &nbsp;Faire un don de matériel
+          </div>
+          <div class="form-toggle-btn" id="tab-achat" role="tab" aria-selected="false" onclick="switchTab('achat')">
+            🛒 &nbsp;Demander un équipement
+          </div>
+        </div>
+
+        <!-- Champs communs -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-prenom">Prénom *</label>
+            <input type="text" id="f-prenom" name="prenom" placeholder="Jean" required>
+          </div>
+          <div class="form-group">
+            <label for="f-nom">Nom *</label>
+            <input type="text" id="f-nom" name="nom" placeholder="Dupont" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="f-email">E-mail *</label>
+          <input type="email" id="f-email" name="email" placeholder="jean@monasso.fr" required>
+        </div>
+
+        <div class="form-group">
+          <label for="f-structure">Structure (association, entreprise, auto-entrepreneur…)</label>
+          <input type="text" id="f-structure" name="structure" placeholder="Mon Association / SIREN">
+        </div>
+
+        <!-- Champs dynamiques -->
+        <div id="fields-don">
+          <div class="form-group">
+            <label for="f-materiel">Matériel à donner *</label>
+            <textarea id="f-materiel" name="materiel" placeholder="Ex : 2 PC portables HP EliteBook, 1 switch Cisco 24 ports, câbles…"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="f-collecte">Souhaitez-vous une collecte sur site ?</label>
+            <select id="f-collecte" name="collecte">
+              <option value="">— Sélectionner —</option>
+              <option value="oui">Oui, je souhaite un déplacement</option>
+              <option value="non">Non, je peux déposer le matériel</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="fields-achat" style="display:none;">
+          <div class="form-group">
+            <label for="f-besoin">Quel type d'équipement recherchez-vous ? *</label>
+            <select id="f-besoin" name="besoin">
+              <option value="">— Sélectionner —</option>
+              <option value="serveur">Serveur reconditionné</option>
+              <option value="pc-portable">PC Portable Pro</option>
+              <option value="switch">Switch réseau</option>
+              <option value="desktop">PC Bureau</option>
+              <option value="autre">Autre / Je ne sais pas encore</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="f-usage">Décrivez votre projet ou usage</label>
+            <textarea id="f-usage" name="usage" placeholder="Ex : Héberger mon site WordPress + emails en auto-hébergement, pour une association de 10 personnes…"></textarea>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary form-submit" onclick="submitForm()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Envoyer ma demande
+        </button>
+        <p class="form-note">Aucune donnée transmise à des tiers. Réponse sous 48 h.</p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Marque -->
+        <div class="footer-brand">
+          <a href="#accueil" class="logo" style="color:#fff;">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1dbb6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                <rect x="7" y="7" width="10" height="10" rx="1"/>
+                <path d="M9 7V4M12 7V4M15 7V4M9 17v3M12 17v3M15 17v3M7 9H4M7 12H4M7 15H4M17 9h3M17 12h3M17 15h3"/>
+              </svg>
+            </div>
+            Save<span style="color:var(--green-vivid);">Tronik</span>
+          </a>
+          <p>Association loi 1901 de reconditionnement informatique et électronique, basée à Provin (Nord). Aucun profit reversé à l'extérieur.</p>
+          <div class="footer-assoc-badge">
+            ♻️ &nbsp;100 % associatif — 0 % profit
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#mission">Notre Mission</a></li>
+            <li><a href="#stock">Notre Stock</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Nous soutenir -->
+        <div class="footer-col">
+          <h5>Nous soutenir</h5>
+          <ul>
+            <li><a href="#contact">Faire un don de matériel</a></li>
+            <li><a href="#contact">Don d'entreprise (mécénat)</a></li>
+            <li><a href="#contact">Bénévolat technique</a></li>
+          </ul>
+        </div>
+
+        <!-- Infos légales -->
+        <div class="footer-col">
+          <h5>Informations</h5>
+          <ul>
+            <li><a href="#mission">Transparence financière</a></li>
+            <li><a href="#contact">Mentions légales</a></li>
+            <li><a href="#contact">Politique de confidentialité</a></li>
+            <li><a href="#contact">Conditions de vente</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bas de footer -->
+      <div class="footer-bottom">
+        <span>© 2025 SaveTronik — Association loi 1901 — Provin, 59267, Nord, France</span>
+        <span style="color:rgba(255,255,255,.25);">Fait avec <span style="color:var(--green-vivid);">❤</span> &amp; du matériel reconditionné</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================================================
+       JAVASCRIPT
+  ================================================ -->
+  <script>
+    /* ---- Header shadow on scroll ---- */
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    /* ---- Mobile nav toggle ---- */
+    const hamburger   = document.getElementById('hamburger');
+    const mobileNav   = document.getElementById('mobile-nav');
+
+    hamburger.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
+    });
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    /* ---- Form tab switch ---- */
+    function switchTab(tab) {
+      const isDon   = tab === 'don';
+      document.getElementById('tab-don').classList.toggle('active', isDon);
+      document.getElementById('tab-achat').classList.toggle('active', !isDon);
+      document.getElementById('fields-don').style.display   = isDon ? 'block' : 'none';
+      document.getElementById('fields-achat').style.display = isDon ? 'none'  : 'block';
+    }
+
+    /* ---- Form submit (demo) ---- */
+    function submitForm() {
+      const email = document.getElementById('f-email').value.trim();
+      const prenom = document.getElementById('f-prenom').value.trim();
+      if (!email || !prenom) {
+        alert('Merci de renseigner au minimum votre prénom et votre e-mail.');
+        return;
+      }
+      alert('✅ Merci ' + prenom + ' ! Votre demande a bien été reçue. Nous vous répondrons sous 48 h à l\'adresse ' + email + '.');
+    }
+
+    /* ---- Scroll reveal animation ---- */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
