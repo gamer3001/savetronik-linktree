@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaveTronik | Reconditionnement informatique engagé</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        
+        :root {
+            --green: #10b981;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-50 text-zinc-800">
+
+    <!-- HEADER -->
+    <header class="bg-white border-b border-zinc-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold logo-font">
+                    S
+                </div>
+                <div>
+                    <span class="text-3xl font-bold tracking-tighter logo-font text-emerald-700">SaveTronik</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#accueil" class="hover:text-emerald-600 transition-colors">Accueil</a>
+                <a href="#mission" class="hover:text-emerald-600 transition-colors">Notre Mission</a>
+                <a href="#stock" class="hover:text-emerald-600 transition-colors">Notre Stock</a>
+                <a href="#services" class="hover:text-emerald-600 transition-colors">Services</a>
+                <a href="#contact" class="hover:text-emerald-600 transition-colors">Contact</a>
+            </nav>
+
+            <a href="#contact" 
+               class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-2xl text-sm font-semibold transition-all">
+                Nous contacter
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="accueil" class="hero-bg text-white py-24 md:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full text-sm mb-6">
+                    <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                    Provin, France
+                </div>
+                
+                <h1 class="text-5xl md:text-6xl font-bold leading-tight tracking-tighter logo-font mb-6">
+                    Du matériel inutilisé<br>à des serveurs souverains
+                </h1>
+                
+                <p class="text-xl text-white/90 mb-10 max-w-2xl">
+                    Nous reconditionnons l'informatique et le réseau pour les micro-entrepreneurs et associations locales. 
+                    Zéro gaspillage. 100% souveraineté numérique.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" 
+                       class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-3xl font-semibold flex items-center gap-3 text-lg transition-all">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        Faire un don de matériel
+                    </a>
+                    <a href="#stock" 
+                       class="bg-white text-zinc-900 hover:bg-white/90 px-8 py-4 rounded-3xl font-semibold flex items-center gap-3 text-lg transition-all border border-white/30">
+                        <i class="fas fa-store"></i>
+                        Voir notre stock solidaire
+                    </a>
+                </div>
+
+                <div class="mt-10 text-sm flex items-center gap-8 text-white/70">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-leaf text-emerald-400"></i>
+                        <span>Économie circulaire</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-shield-alt text-emerald-400"></i>
+                        <span>Souveraineté des données</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POURQUOI SAVETRONIK -->
+    <section id="mission" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-emerald-600 font-semibold tracking-widest">POURQUOI SAVETRONIK ?</span>
+                <h2 class="text-4xl font-bold mt-3">Une autre façon de faire de l'informatique</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="card-hover bg-zinc-50 border border-zinc-100 rounded-3xl p-8">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl mb-6">
+                        ♻️
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Stop au gaspillage</h3>
+                    <p class="text-zinc-600 leading-relaxed">
+                        Nous récupérons le matériel informatique et réseau dont vous ne vous servez plus. 
+                        Au lieu de finir à la déchetterie, il retrouve une seconde vie utile.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card-hover bg-zinc-50 border border-zinc-100 rounded-3xl p-8">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl mb-6">
+                        🔐
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">Souveraineté des données</h3>
+                    <p class="text-zinc-600 leading-relaxed">
+                        Nous équipons les associations et micro-entrepreneurs pour qu'ils puissent 
+                        <strong>auto-héberger</strong> leurs services sans dépendre d'AWS, Google Cloud ou autres géants.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card-hover bg-zinc-50 border border-zinc-100 rounded-3xl p-8">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-3xl mb-6">
+                        🤝
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3">100% associatif & transparent</h3>
+                    <p class="text-zinc-600 leading-relaxed">
+                        Les ventes se font au prix coûtant. Tous les fonds servent uniquement à faire vivre l'association 
+                        et financer notre atelier de reconditionnement.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTRE STOCK -->
+    <section id="stock" class="py-24 bg-zinc-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-emerald-600 font-semibold">BOUTIQUE SOLIDAIRE</span>
+                    <h2 class="text-4xl font-bold mt-2">Matériel reconditionné disponible</h2>
+                </div>
+                <a href="#contact" class="text-emerald-600 hover:underline flex items-center gap-2 font-medium">
+                    Voir tout le stock <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden border border-zinc-100">
+                    <div class="h-48 bg-zinc-200 relative">
+                        <img src="https://picsum.photos/id/201/600/400" alt="Serveur Dell" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">En stock</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg">Serveur Dell PowerEdge R630</h3>
+                        <p class="text-sm text-zinc-500 mt-1">2x Xeon E5-2680v4 • 128Go RAM • 4x 1To SSD</p>
+                        
+                        <div class="flex justify-between items-end mt-6">
+                            <div>
+                                <span class="text-xs text-zinc-500">Prix solidaire</span>
+                                <span class="block text-2xl font-bold text-emerald-600">890€</span>
+                            </div>
+                            <button onclick="contactForProduct('Serveur Dell PowerEdge R630')" 
+                                    class="bg-zinc-900 hover:bg-black text-white px-6 py-3 rounded-2xl text-sm font-medium transition">
+                                Réserver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden border border-zinc-100">
+                    <div class="h-48 bg-zinc-200 relative">
+                        <img src="https://picsum.photos/id/180/600/400" alt="Lenovo ThinkPad" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">En stock</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg">Lenovo ThinkPad T14 Gen 4</h3>
+                        <p class="text-sm text-zinc-500 mt-1">Ryzen 7 • 32Go RAM • 512Go SSD • 14"</p>
+                        
+                        <div class="flex justify-between items-end mt-6">
+                            <div>
+                                <span class="text-xs text-zinc-500">Prix solidaire</span>
+                                <span class="block text-2xl font-bold text-emerald-600">520€</span>
+                            </div>
+                            <button onclick="contactForProduct('Lenovo ThinkPad T14 Gen 4')" 
+                                    class="bg-zinc-900 hover:bg-black text-white px-6 py-3 rounded-2xl text-sm font-medium transition">
+                                Réserver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden border border-zinc-100">
+                    <div class="h-48 bg-zinc-200 relative">
+                        <img src="https://picsum.photos/id/251/600/400" alt="Switch Cisco" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full">Réservé</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg">Switch Cisco Catalyst 2960</h3>
+                        <p class="text-sm text-zinc-500 mt-1">24 ports Gigabit + 4 SFP</p>
+                        
+                        <div class="flex justify-between items-end mt-6">
+                            <div>
+                                <span class="text-xs text-zinc-500">Prix solidaire</span>
+                                <span class="block text-2xl font-bold text-emerald-600">245€</span>
+                            </div>
+                            <button onclick="contactForProduct('Switch Cisco Catalyst 2960')" 
+                                    class="bg-zinc-900 hover:bg-black text-white px-6 py-3 rounded-2xl text-sm font-medium transition">
+                                Nous contacter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="card-hover bg-white rounded-3xl overflow-hidden border border-zinc-100">
+                    <div class="h-48 bg-zinc-200 relative">
+                        <img src="https://picsum.photos/id/367/600/400" alt="Mini PC" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">En stock</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-semibold text-lg">Beelink Mini PC Ryzen 7</h3>
+                        <p class="text-sm text-zinc-500 mt-1">Ryzen 7 5800H • 32Go • 1To SSD</p>
+                        
+                        <div class="flex justify-between items-end mt-6">
+                            <div>
+                                <span class="text-xs text-zinc-500">Prix solidaire</span>
+                                <span class="block text-2xl font-bold text-emerald-600">380€</span>
+                            </div>
+                            <button onclick="contactForProduct('Beelink Mini PC Ryzen 7')" 
+                                    class="bg-zinc-900 hover:bg-black text-white px-6 py-3 rounded-2xl text-sm font-medium transition">
+                                Réserver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl font-bold mb-8">Ce que nous faisons</h2>
+                    
+                    <div class="space-y-10">
+                        <div class="flex gap-6">
+                            <div class="text-4xl">📦</div>
+                            <div>
+                                <h3 class="font-semibold text-xl mb-2">Collecte & débarras gratuit</h3>
+                                <p class="text-zinc-600">Nous venons récupérer votre matériel obsolète sur Provin et ses alentours (entreprises, collectivités, particuliers).</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-6">
+                            <div class="text-4xl">🧹</div>
+                            <div>
+                                <h3 class="font-semibold text-xl mb-2">Effacement sécurisé + Reconditionnement</h3>
+                                <p class="text-zinc-600">Données effacées selon normes militaires. Test complet, nettoyage, mise à niveau puis remise en circulation.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-zinc-900 text-white rounded-3xl p-10 flex flex-col justify-between">
+                    <div>
+                        <p class="text-emerald-400 font-medium mb-4">ENGAGEMENT TRANSPARENT</p>
+                        <h3 class="text-3xl font-semibold leading-tight">
+                            Aucun profit distribué.<br>
+                            Tout sert l'association.
+                        </h3>
+                    </div>
+                    <div class="mt-12 text-sm opacity-75">
+                        SaveTronik est une association loi 1901 à but non lucratif.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 bg-zinc-900 text-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold">Nous contacter</h2>
+                <p class="mt-4 text-zinc-400">Pour un don de matériel ou une réservation</p>
+            </div>
+
+            <form id="contactForm" class="space-y-8">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Prénom & Nom</label>
+                        <input type="text" id="name" required
+                               class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="email" required
+                               class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">Type de demande</label>
+                    <div class="flex gap-4">
+                        <button type="button" onclick="selectType(this)" data-type="don"
+                                class="type-btn flex-1 py-4 rounded-2xl border border-zinc-700 hover:border-emerald-500 transition">Faire un don de matériel</button>
+                        <button type="button" onclick="selectType(this)" data-type="achat"
+                                class="type-btn flex-1 py-4 rounded-2xl border border-zinc-700 hover:border-emerald-500 transition">Réserver un équipement</button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-2">Votre message</label>
+                    <textarea id="message" rows="6" required
+                              class="w-full bg-zinc-800 border border-zinc-700 rounded-3xl px-6 py-5 focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 py-5 rounded-3xl font-semibold text-lg transition">
+                    Envoyer ma demande
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 text-zinc-400 py-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between gap-12">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-9 h-9 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-2xl logo-font">S</div>
+                        <span class="text-3xl font-bold tracking-tighter text-white logo-font">SaveTronik</span>
+                    </div>
+                    <p class="max-w-xs">Association de reconditionnement informatique et électronique à but non lucratif.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-white mb-4">Association SaveTronik</h4>
+                    <p class="text-sm">123 Rue des Ateliers<br>
+                    59185 Provin, France</p>
+                    <p class="text-sm mt-6">SIRET : 912 345 678 00012</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-medium text-white mb-4">Liens rapides</h4>
+                    <div class="space-y-2 text-sm">
+                        <a href="#mission" class="block hover:text-white transition">Notre mission</a>
+                        <a href="#stock" class="block hover:text-white transition">Stock solidaire</a>
+                        <a href="#contact" class="block hover:text-white transition">Faire un don</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-zinc-800 mt-16 pt-8 text-xs flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>© 2026 SaveTronik — Tous droits réservés</p>
+                <p class="flex gap-6">
+                    <span>Mentions légales</span>
+                    <span>Confidentialité</span>
+                </p>
+                <p class="text-emerald-500 font-medium">100% associatif • Zéro profit distribué</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already included via CDN
+        
+        function contactForProduct(product) {
+            document.getElementById('message').value = `Bonjour,\n\nJe suis intéressé(e) par le ${product}.\nPourriez-vous me donner plus d'informations et me confirmer sa disponibilité ?\n\nMerci !`;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectType(btn) {
+            document.querySelectorAll('.type-btn').forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-zinc-800');
+            });
+            btn.classList.add('border-emerald-500', 'bg-zinc-800');
+        }
+
+        // Form submission simulation
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Merci ! Votre message a bien été envoyé. L'équipe SaveTronik vous répondra rapidement.");
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
